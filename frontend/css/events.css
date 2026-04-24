@@ -1,0 +1,630 @@
+/* ─── EVENTS PAGE LAYOUT ──────────────────── */
+.events-body {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 14px;
+    flex: 1;
+    align-items: stretch;
+    overflow: hidden;
+    padding-bottom: 24px;
+    height: calc(100vh - 100px);
+}
+
+/* ─── COLONNE GAUCHE ──────────────────────── */
+.events-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ─── MINI CALENDRIER ─────────────────────── */
+.events-panel-mini-cal {
+    background: var(--card);
+    border-color: rgba(124, 77, 255, 0.2);
+    flex-shrink: 0;
+}
+
+.cal-nav-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.cal-nav-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card-hover);
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+    font-size: 11px;
+    font-weight: 600;
+}
+.cal-nav-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-bright);
+}
+.cal-nav-btn svg { width: 13px; height: 13px; }
+
+.today-btn {
+    width: auto;
+    padding: 0 8px;
+    font-size: 11px;
+}
+
+.mini-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+    margin-bottom: 4px;
+}
+
+.mini-cal-day-name {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 4px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.mini-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+}
+
+.mini-cal-cell {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-sub);
+    transition: background 0.15s, color 0.15s;
+    position: relative;
+    font-weight: 400;
+    border: 1px solid transparent;
+}
+
+.mini-cal-cell:hover {
+    background: var(--accent-dim);
+    color: var(--text);
+    border-color: rgba(124, 77, 255, 0.2);
+}
+
+.mini-cal-cell.today {
+    background: linear-gradient(135deg, #7c4dff, #a78bfa);
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 2px 10px rgba(124, 77, 255, 0.5);
+    border-color: transparent;
+}
+
+.mini-cal-cell.selected-day {
+    border-color: var(--accent);
+    color: var(--accent-bright);
+    background: var(--accent-dim);
+}
+
+.mini-cal-cell.today.selected-day {
+    background: linear-gradient(135deg, #7c4dff, #a78bfa);
+    color: #fff;
+    border-color: transparent;
+}
+
+.mini-cal-cell.has-event::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 3px;
+    background: var(--cyan);
+    border-radius: 50%;
+}
+
+.mini-cal-cell.today.has-event::after {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.mini-cal-cell.empty {
+    cursor: default;
+    pointer-events: none;
+}
+
+/* ─── LISTE ÉVÉNEMENTS ────────────────────── */
+.events-panel-list {
+    background: linear-gradient(145deg, #0e1525 0%, #0b1020 100%);
+    border-color: rgba(34, 211, 238, 0.18);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.events-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.evt-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    padding: 8px 0 4px;
+}
+.evt-section-title:first-child { padding-top: 0; }
+
+.evt-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    cursor: default;
+}
+.evt-item:last-child { border-bottom: none; }
+
+.evt-date-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(124, 77, 255, 0.25);
+}
+.evt-item.is-past .evt-date-badge {
+    background: rgba(90, 90, 138, 0.12);
+    border-color: rgba(90, 90, 138, 0.2);
+}
+
+.evt-day {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent-bright);
+    line-height: 1;
+}
+.evt-item.is-past .evt-day { color: var(--text-muted); }
+
+.evt-month {
+    font-size: 9px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 1px;
+}
+
+.evt-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.evt-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.evt-item.is-past .evt-name { color: var(--text-muted); }
+
+.evt-time {
+    font-size: 11px;
+    color: var(--cyan);
+    margin-top: 1px;
+    opacity: 0.8;
+}
+
+.evt-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.evt-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    flex-shrink: 0;
+    transition: opacity 0.15s;
+}
+.evt-item:hover .evt-actions { opacity: 1; }
+
+.evt-edit, .evt-delete {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.evt-edit svg, .evt-delete svg { width: 13px; height: 13px; }
+.evt-edit:hover { color: var(--accent); background: rgba(124, 77, 255, 0.1); }
+.evt-delete:hover { color: var(--red); background: rgba(248, 113, 113, 0.1); }
+
+.evt-empty {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 24px 0;
+}
+
+/* ─── CALENDRIER JOURNALIER ───────────────── */
+.events-panel-day {
+    background: var(--card);
+    border-color: rgba(124, 77, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.day-cal-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.day-cal-nav {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.day-cal-scroll {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    position: relative;
+}
+
+.day-cal-grid {
+    position: relative;
+    min-height: 100%;
+}
+
+.day-hour-row {
+    display: flex;
+    align-items: flex-start;
+    min-height: 52px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+}
+
+.day-hour-row:last-child { border-bottom: none; }
+
+.day-hour-label {
+    width: 48px;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 6px 8px 0 0;
+    text-align: right;
+    font-weight: 500;
+}
+
+.day-hour-slot {
+    flex: 1;
+    min-height: 52px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.12s;
+}
+
+.day-hour-slot:hover {
+    background: rgba(124, 77, 255, 0.05);
+}
+
+.day-event-block {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #7c4dff, #a78bfa);
+    border-left: 3px solid var(--accent-bright);
+    box-shadow: 0 2px 8px rgba(124, 77, 255, 0.3);
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+    min-height: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.day-event-block:hover {
+    box-shadow: 0 4px 16px rgba(124, 77, 255, 0.5);
+    filter: brightness(1.1);
+}
+
+.day-event-block .deb-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+}
+
+.day-event-block .deb-time {
+    font-size: 10px;
+    opacity: 0.8;
+    font-weight: 400;
+    margin-top: 1px;
+}
+
+.day-event-allday {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(34, 211, 238, 0.05));
+    border-left: 3px solid var(--cyan);
+    color: var(--cyan);
+    box-shadow: none;
+}
+
+.day-now-line {
+    position: absolute;
+    left: 48px;
+    right: 0;
+    height: 2px;
+    background: var(--red);
+    z-index: 2;
+    pointer-events: none;
+}
+.day-now-line::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: -3px;
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+}
+
+/* ─── FORM ROW (heures) ───────────────────── */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* ─── MODAL ──────────────────────────────── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    backdrop-filter: blur(4px);
+}
+.modal-overlay.active { display: flex; }
+
+.modal {
+    background: var(--card);
+    border: 1px solid var(--border-lit);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: fadeIn 0.2s ease;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+}
+
+.modal-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.modal-icon svg { width: 18px; height: 18px; }
+.modal-icon-event-add  { background: rgba(124, 77, 255, 0.15); color: var(--accent); }
+.modal-icon-event-edit { background: rgba(59, 195, 158, 0.12); color: #3bc39e; }
+
+.modal-close {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    flex-shrink: 0;
+    transition: all 0.15s;
+}
+.modal-close svg { width: 16px; height: 16px; }
+.modal-close:hover { border-color: var(--border-lit); color: var(--text); }
+
+.form-group { margin-bottom: 16px; }
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 7px;
+}
+.form-group input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124,77,255,0.15);
+}
+.form-group input[type="date"]::-webkit-calendar-picker-indicator,
+.form-group input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.5);
+    cursor: pointer;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    justify-content: flex-end;
+}
+.btn-modal-cancel {
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+}
+.btn-modal-cancel:hover { border-color: var(--border-lit); color: var(--text); }
+.btn-modal-confirm {
+    padding: 10px 22px;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(124,77,255,0.35);
+}
+.btn-modal-confirm:hover { background: #6c3de8; box-shadow: 0 6px 22px rgba(124,77,255,0.55); }
+
+/* ─── BTN-ACTION ─────────────────────────────────────────────────────────────── */
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(124,77,255,0.35);
+}
+.btn-action svg { width: 15px; height: 15px; }
+.btn-action:hover { opacity: 0.88; box-shadow: 0 4px 20px rgba(124,77,255,0.45); }
+
+/* ─── RESPONSIVE ─────────────────────────── */
+@media (max-width: 900px) {
+    .events-body {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow-y: auto;
+    }
+    .events-left-col {
+        overflow: visible;
+    }
+    .events-panel-list {
+        max-height: 300px;
+    }
+    .events-panel-day {
+        height: 500px;
+    }
+}
+
+/* ─── TIME SELECT 24H ────────────────────── */
+.time-select-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.time-select {
+    flex: 1;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 10px 8px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.time-select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124,77,255,0.15);
+}
+.time-sep {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-sub);
+    flex-shrink: 0;
+}

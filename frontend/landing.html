@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfred AI — Assistant Personnel Intelligent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="/landing.html" class="nav-brand">
+            <img src="/alfred-logo.png" alt="Alfred AI">
+            <span>Alfred AI</span>
+        </a>
+        <div class="nav-links">
+            <a href="#about">À propos</a>
+            <a href="#how">Fonctionnement</a>
+            <a href="#equipe">Équipe</a>
+        </div>
+        <div class="nav-actions">
+            <a href="/login.html" class="btn-outline">Connexion</a>
+            <a href="/login.html#register" class="btn-filled">Commencer</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Projet Capstone · Collège La Cité · Hiver 2026
+            </div>
+            <h1>L'assistant personnel qui <span>comprend vraiment</span> ce que vous voulez dire</h1>
+            <p class="hero-sub">Alfred combine reconnaissance vocale, intelligence artificielle et gestion de productivité dans une interface unifiée. Parlez. Il agit.</p>
+            <div class="hero-actions">
+                <a href="/login.html#register" class="btn-filled btn-lg">Essayer gratuitement</a>
+                <a href="#how" class="btn-ghost btn-lg">Voir comment ça marche</a>
+            </div>
+        </div>
+        <div class="hero-demo">
+            <div class="demo-card">
+                <div class="demo-topbar">
+                    <div class="demo-dot" style="background:#f87171"></div>
+                    <div class="demo-dot" style="background:#fbbf24"></div>
+                    <div class="demo-dot" style="background:#34d399"></div>
+                    <span class="demo-title">Alfred AI — Chat</span>
+                </div>
+                <div class="demo-messages">
+                    <div class="demo-msg user">Ajoute une tâche : remettre le rapport Capstone vendredi</div>
+                    <div class="demo-msg alfred">
+                        <div class="demo-alfred-tag">Alfred</div>
+                        Tâche créée : Remettre le rapport Capstone, échéance vendredi 25 avril.
+                    </div>
+                    <div class="demo-msg user">C'est quoi mon solde ce mois-ci ?</div>
+                    <div class="demo-msg alfred">
+                        <div class="demo-alfred-tag">Alfred</div>
+                        Solde net : +1 240 $. Revenus : 1 800 $, dépenses : 560 $.
+                    </div>
+                    <div class="demo-msg user">Résume mon dernier document uploadé</div>
+                    <div class="demo-msg alfred">
+                        <div class="demo-alfred-tag">Alfred</div>
+                        Votre document « Livrable 7 » couvre l'architecture de déploiement et le plan de monitoring…
+                    </div>
+                </div>
+                <div class="demo-input">
+                    <span class="demo-mic">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    </span>
+                    <span class="demo-placeholder">Parlez ou écrivez à Alfred…</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-inner">
+            <div class="about-text">
+                <div class="section-label">À propos</div>
+                <h2>Né d'un besoin réel</h2>
+                <p>Les étudiants jonglent entre tâches, échéances, notes, finances et documents — sans outil unifié. Alfred est né pour résoudre ça : un seul assistant qui centralise tout, comprend le langage naturel, et agit.</p>
+                <p>Développé dans le cadre du programme <strong>Intelligence artificielle en informatique</strong> au Collège La Cité (Ottawa), Alfred est un prototype fonctionnel de bout en bout — de la voix à l'action.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-item">
+                    <span class="stat-num">7</span>
+                    <span class="stat-lbl">Modules intégrés</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">100%</span>
+                    <span class="stat-lbl">Données stockées localement</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">v1.0</span>
+                    <span class="stat-lbl">Avril 2026</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">4</span>
+                    <span class="stat-lbl">Étudiants</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <div class="section-label">Fonctionnalités</div>
+            <h2>Tout ce dont vous avez besoin</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+                <h3>Chat IA vocal</h3>
+                <p>Parlez ou écrivez. Alfred transcrit, comprend et répond en temps réel.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+                <h3>Tâches Kanban</h3>
+                <p>Créez et gérez vos tâches par commande vocale ou textuelle.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                <h3>Calendrier</h3>
+                <p>Planifiez vos événements. Alfred vous rappelle ce qui compte.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                <h3>Notes</h3>
+                <p>Dictez vos notes. Alfred les organise et les retrouve pour vous.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+                <h3>Finances</h3>
+                <p>Suivez revenus et dépenses par catégorie. Solde en temps réel.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>
+                <h3>Documents RAG</h3>
+                <p>Uploadez vos cours. Posez des questions. Alfred lit et répond.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS — EXPANDED -->
+    <section class="how" id="how">
+        <div class="section-header">
+            <div class="section-label">Fonctionnement</div>
+            <h2>Bien plus que de la reconnaissance vocale</h2>
+            <p>Alfred combine voix, texte, IA et base de données dans un pipeline complet. Voici comment chaque pièce s'assemble.</p>
+        </div>
+
+        <!-- INPUT MODES -->
+        <div class="how-block">
+            <div class="how-block-label">01 — Entrée</div>
+            <div class="how-modes">
+                <div class="how-mode">
+                    <div class="how-mode-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                    </div>
+                    <div>
+                        <h4>Voix</h4>
+                        <p>Cliquez sur le micro. Le navigateur enregistre l'audio via l'API <code>MediaRecorder</code> et l'envoie au backend Flask en temps réel.</p>
+                    </div>
+                </div>
+                <div class="how-mode">
+                    <div class="how-mode-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    </div>
+                    <div>
+                        <h4>Texte</h4>
+                        <p>Tapez directement dans le champ de chat. Le message est envoyé à l'API sans passer par Whisper — plus rapide, même résultat.</p>
+                    </div>
+                </div>
+                <div class="how-mode">
+                    <div class="how-mode-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div>
+                        <h4>Documents</h4>
+                        <p>Uploadez un PDF ou fichier texte. Alfred l'indexe localement via TF-IDF et peut ensuite répondre à des questions basées sur son contenu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIPELINE VERTICAL -->
+        <div class="how-pipeline-wrap">
+            <div class="how-pipeline">
+                <div class="how-pipe-step">
+                    <div class="how-pipe-num">02</div>
+                    <div class="how-pipe-card">
+                        <div class="how-pipe-icon how-pipe-icon-purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19V6l12-3v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/></svg>
+                        </div>
+                        <div>
+                            <h4>Transcription Whisper</h4>
+                            <p>Si l'entrée est vocale, le backend Flask envoie l'audio au modèle Whisper (open-source, fine-tuné), qui retourne une transcription texte avec ~85% de précision sur le vocabulaire spécifique d'Alfred.</p>
+                        </div>
+                    </div>
+                    <div class="how-pipe-badge">Audio → Texte</div>
+                </div>
+
+                <div class="how-pipe-connector"><div class="how-pipe-line"></div></div>
+
+                <div class="how-pipe-step">
+                    <div class="how-pipe-num">03</div>
+                    <div class="how-pipe-card">
+                        <div class="how-pipe-icon how-pipe-icon-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+                        </div>
+                        <div>
+                            <h4>Analyse par Gemini Flash</h4>
+                            <p>Le texte — accompagné du contexte utilisateur (tâches, notes, mémoire) — est envoyé à <strong>Google Gemini Flash</strong> via l'API. Le LLM identifie l'intention (<em>créer une tâche</em>, <em>lire le solde</em>, <em>résumer un document</em>...) et génère la réponse.</p>
+                        </div>
+                    </div>
+                    <div class="how-pipe-badge">Intent + Réponse</div>
+                </div>
+
+                <div class="how-pipe-connector"><div class="how-pipe-line"></div></div>
+
+                <div class="how-pipe-step">
+                    <div class="how-pipe-num">04</div>
+                    <div class="how-pipe-card">
+                        <div class="how-pipe-icon how-pipe-icon-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <div>
+                            <h4>Exécution de l'action (MongoDB)</h4>
+                            <p>Flask exécute l'action déterminée par Gemini : créer/modifier/lire une tâche, note, événement, transaction ou document dans <strong>MongoDB</strong>. Chaque module (tâches, finances, calendrier…) a ses propres routes REST.</p>
+                        </div>
+                    </div>
+                    <div class="how-pipe-badge">CRUD MongoDB</div>
+                </div>
+
+                <div class="how-pipe-connector"><div class="how-pipe-line"></div></div>
+
+                <div class="how-pipe-step">
+                    <div class="how-pipe-num">05</div>
+                    <div class="how-pipe-card">
+                        <div class="how-pipe-icon how-pipe-icon-orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+                        </div>
+                        <div>
+                            <h4>Réponse vocale & visuelle</h4>
+                            <p>La réponse texte est renvoyée au frontend et lue à voix haute via la <strong>Web Speech API</strong> du navigateur (synthèse vocale, sans serveur TTS). L'interface se met à jour en temps réel — aucun rechargement de page.</p>
+                        </div>
+                    </div>
+                    <div class="how-pipe-badge">TTS + UI update</div>
+                </div>
+            </div>
+
+            <!-- RAG sidebar -->
+            <div class="how-rag-box">
+                <div class="how-rag-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                    Mode RAG (Documents)
+                </div>
+                <p>Quand vous posez une question sur un fichier uploadé, Alfred n'envoie <em>pas</em> tout le document à Gemini. À la place :</p>
+                <ol class="how-rag-list">
+                    <li>Le fichier est découpé en <strong>chunks</strong> au moment de l'upload</li>
+                    <li>Chaque chunk est indexé via <strong>TF-IDF</strong> dans MongoDB</li>
+                    <li>Votre question est comparée aux chunks par <strong>similarité cosinus</strong></li>
+                    <li>Les 3–5 passages les plus pertinents sont injectés dans le prompt Gemini</li>
+                    <li>Gemini répond <em>uniquement</em> à partir de ces extraits</li>
+                </ol>
+                <div class="how-rag-footer">Résultat : réponses précises, sans hallucination, même sur de longs PDFs.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="install" id="install">
+        <div class="section-header">
+            <div class="section-label">Installation</div>
+            <h2>Lancer Alfred en local</h2>
+            <p>Téléchargez le projet depuis GitHub (bouton <strong>Code → Download ZIP</strong>), décompressez-le, puis suivez ces étapes.</p>
+        </div>
+
+        <div class="install-tabs-wrap">
+            <div class="install-tabs" role="tablist">
+                <button class="install-tab active" onclick="switchOS('mac', this)" role="tab">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                    macOS
+                </button>
+                <button class="install-tab" onclick="switchOS('win', this)" role="tab">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M3 12V6.75l6-1.32v6.57H3zm17 0V5.04l-8 1.49V12h8zM3 13h6v6.43L3 18.07V13zm17 0h-8v6.63l8 1.6V13z"/></svg>
+                    Windows
+                </button>
+            </div>
+
+            <!-- macOS -->
+            <div class="install-panel" id="panel-mac">
+                <div class="install-prereqs">
+                    <div class="prereq-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                        Python 3.10+
+                    </div>
+                    <div class="prereq-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                        MongoDB
+                    </div>
+                    <div class="prereq-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                        Clé API Gemini
+                    </div>
+                    <div class="prereq-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                        Clé API ElevenLabs
+                    </div>
+                </div>
+
+                <div class="install-steps">
+                    <div class="install-step">
+                        <div class="install-step-num">1</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Naviguer dans le dossier du projet</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>cd ~/Downloads/Alfred-AI</code></pre>
+                            </div>
+                            <div class="install-step-note">Ajustez le chemin selon où vous avez décompressé le ZIP. Ex : <code>cd ~/Desktop/Alfred-AI</code></div>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-num">2</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Créer un environnement virtuel Python</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>python3 -m venv venv
+source venv/bin/activate</code></pre>
+                            </div>
+                            <div class="install-step-note">Votre terminal affichera <code>(venv)</code> au début de la ligne — c'est normal.</div>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-num">3</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Installer les dépendances</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>pip install -r requirements.txt</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-num">4</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Configurer les variables d'environnement</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>cp .env.example .env
+open -e .env</code></pre>
+                            </div>
+                            <div class="install-step-note">Remplissez <code>GEMINI_API_KEY</code> et <code>ELEVENLABS_API_KEY</code> avec vos clés. Ne touchez pas aux autres valeurs.</div>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-num">5</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Démarrer MongoDB</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>brew services start mongodb-community</code></pre>
+                            </div>
+                            <div class="install-step-note">Pas encore Homebrew ? <code>brew install mongodb-community</code> — ou installez Python et MongoDB manuellement depuis leurs sites officiels.</div>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-num">6</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Lancer Alfred</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>python3 app.py</code></pre>
+                            </div>
+                            <div class="install-step-note">Ouvrez <strong>http://127.0.0.1:8080</strong> dans votre navigateur. Alfred est prêt.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Windows -->
+            <div class="install-panel hidden" id="panel-win">
+                <div class="install-prereqs">
+                    <div class="prereq-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                        Python 3.10+
+                    </div>
+                    <div class="prereq-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                        MongoDB
+                    </div>
+                    <div class="prereq-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                        Clé API Gemini
+                    </div>
+                    <div class="prereq-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                        Clé API ElevenLabs
+                    </div>
+                </div>
+
+                <div class="install-steps">
+                    <div class="install-step">
+                        <div class="install-step-num">1</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Naviguer dans le dossier du projet</div>
+                            <div class="install-step-note" style="margin-bottom:8px">Ouvrez <strong>PowerShell</strong> (touche Windows → "PowerShell") :</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>cd C:\Users\VotreNom\Downloads\Alfred-AI</code></pre>
+                            </div>
+                            <div class="install-step-note">Remplacez <code>VotreNom</code> par votre nom d'utilisateur Windows.</div>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-num">2</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Créer un environnement virtuel Python</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>python -m venv venv
+venv\Scripts\activate</code></pre>
+                            </div>
+                            <div class="install-step-note">Votre prompt affichera <code>(venv)</code> — l'environnement est actif.</div>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-num">3</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Installer les dépendances</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>pip install -r requirements.txt</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-num">4</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Configurer les variables d'environnement</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>copy .env.example .env
+notepad .env</code></pre>
+                            </div>
+                            <div class="install-step-note">Remplissez <code>GEMINI_API_KEY</code> et <code>ELEVENLABS_API_KEY</code> avec vos clés. Ne touchez pas aux autres valeurs.</div>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-num">5</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Démarrer MongoDB</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>net start MongoDB</code></pre>
+                            </div>
+                            <div class="install-step-note">Si MongoDB n'est pas encore installé : <code>winget install MongoDB.Server</code> dans PowerShell administrateur.</div>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-num">6</div>
+                        <div class="install-step-body">
+                            <div class="install-step-title">Lancer Alfred</div>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+                                <pre><code>python app.py</code></pre>
+                            </div>
+                            <div class="install-step-note">Ouvrez <strong>http://127.0.0.1:8080</strong> dans Chrome ou Edge. Alfred est prêt.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="stack" id="stack">
+        <div class="section-header">
+            <div class="section-label">Stack technique</div>
+            <h2>Construit avec des outils de pointe</h2>
+        </div>
+        <div class="stack-grid">
+            <div class="stack-card">
+                <div class="stack-logo stack-logo-gemini">G</div>
+                <div class="stack-info">
+                    <h4>Google Gemini Flash</h4>
+                    <p>LLM principal — traitement du langage naturel, génération de réponses, extraction de mémoires.</p>
+                </div>
+            </div>
+            <div class="stack-card">
+                <div class="stack-logo stack-logo-whisper">W</div>
+                <div class="stack-info">
+                    <h4>OpenAI Whisper</h4>
+                    <p>Reconnaissance vocale open-source fine-tuné sur le vocabulaire spécifique d'Alfred.</p>
+                </div>
+            </div>
+            <div class="stack-card">
+                <div class="stack-logo stack-logo-mongo">M</div>
+                <div class="stack-info">
+                    <h4>MongoDB</h4>
+                    <p>Stockage local des tâches, notes, événements, finances, documents et mémoires.</p>
+                </div>
+            </div>
+            <div class="stack-card">
+                <div class="stack-logo stack-logo-flask">F</div>
+                <div class="stack-info">
+                    <h4>Flask (Python)</h4>
+                    <p>Backend REST — routes API, authentification, intégration Gemini et Whisper.</p>
+                </div>
+            </div>
+            <div class="stack-card">
+                <div class="stack-logo stack-logo-rag">R</div>
+                <div class="stack-info">
+                    <h4>RAG + TF-IDF</h4>
+                    <p>Recherche sémantique dans les documents uploadés pour répondre à partir de vos fichiers.</p>
+                </div>
+            </div>
+            <div class="stack-card">
+                <div class="stack-logo stack-logo-web">JS</div>
+                <div class="stack-info">
+                    <h4>HTML · CSS · JS</h4>
+                    <p>Frontend vanilla sans framework. Web Speech API pour la synthèse vocale côté navigateur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÉQUIPE -->
+    <section class="equipe" id="equipe">
+        <div class="section-header">
+            <div class="section-eyebrow-team">Hiver 2026 · Collège La Cité</div>
+            <h2>Derrière Alfred AI</h2>
+            <p>Quatre étudiants du programme Intelligence artificielle en informatique.</p>
+        </div>
+
+        <div class="team-list">
+
+            <!-- Mohamed Yacine Tarfi -->
+            <div class="team-row team-row-lead">
+                <div class="team-photo-wrap team-photo-wrap-lead">
+                    <img src="/myt.png" alt="Mohamed Yacine Tarfi" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="team-photo-fallback" style="display:none">MY</div>
+                    <div class="team-photo-glow team-glow-lead"></div>
+                </div>
+                <div class="team-row-body">
+                    <div class="team-row-top">
+                        <div>
+                            <div class="team-role-pill pill-lead">Chef de projet</div>
+                            <h3 class="team-name">Mohamed Yacine Tarfi</h3>
+                            <p class="team-subtitle">Frontend · Backend · Architecture · Design</p>
+                        </div>
+                        <div class="team-row-socials">
+                            <a href="https://www.linkedin.com/in/mohamed-yacine-tarfi-a45204348/" class="team-social-btn" title="LinkedIn" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                            <a href="https://github.com/yvcine" class="team-social-btn" title="GitHub" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                            </a>
+                            <a href="/mohamedyacinetarfi.html" class="team-profile-link-btn">Voir le profil →</a>
+                        </div>
+                    </div>
+                    <p class="team-bio">Arrivé à La Cité sans base technique, Yacine a tout appris en construisant. Sur Alfred, il a supervisé l'ensemble du projet — architecture, frontend, backend, intégration IA et livrables Capstone — en s'assurant que chaque pièce s'assemblerait en un produit cohérent.</p>
+                    <div class="team-tags">
+                        <span class="team-tag">Flask</span><span class="team-tag">MongoDB</span><span class="team-tag">Gemini API</span><span class="team-tag">UI/UX</span><span class="team-tag">Python</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Abderaouf Benhama -->
+            <div class="team-row team-row-cyan">
+                <div class="team-photo-wrap team-photo-wrap-cyan">
+                    <img src="/ab.png" alt="Abderaouf Benhama" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="team-photo-fallback" style="display:none">AB</div>
+                    <div class="team-photo-glow team-glow-cyan"></div>
+                </div>
+                <div class="team-row-body">
+                    <div class="team-row-top">
+                        <div>
+                            <div class="team-role-pill pill-cyan">Backend</div>
+                            <h3 class="team-name">Abderaouf Benhama</h3>
+                            <p class="team-subtitle">API · Flask · Base de données</p>
+                        </div>
+                        <div class="team-row-socials">
+                            <a href="https://www.linkedin.com/in/raouf-benhama-1b1b7b2ab" class="team-social-btn" title="LinkedIn" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                            <a href="https://github.com/2741090-raouf" class="team-social-btn" title="GitHub" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+                            <a href="/abderaoufbenhama.html" class="team-profile-link-btn">Voir le profil →</a>
+                        </div>
+                    </div>
+                    <p class="team-bio">Venu d'Algérie avec une licence en sciences et une expérience en supervision industrielle, Abderaouf a appliqué cette rigueur au backend d'Alfred — routes API, logique métier et intégration MongoDB — pour bâtir un serveur stable et évolutif.</p>
+                    <div class="team-tags">
+                        <span class="team-tag">Python</span><span class="team-tag">Flask</span><span class="team-tag">REST</span><span class="team-tag">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cheikhouna Mbodji -->
+            <div class="team-row team-row-pink">
+                <div class="team-photo-wrap team-photo-wrap-pink">
+                    <img src="/cm.png" alt="Cheikhouna Mbodji" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="team-photo-fallback" style="display:none">CM</div>
+                    <div class="team-photo-glow team-glow-pink"></div>
+                </div>
+                <div class="team-row-body">
+                    <div class="team-row-top">
+                        <div>
+                            <div class="team-role-pill pill-pink">Prompt Engineer</div>
+                            <h3 class="team-name">Cheikhouna Mbodji</h3>
+                            <p class="team-subtitle">LLM · Comportement IA · NLP</p>
+                        </div>
+                        <div class="team-row-socials">
+                            <a href="https://www.linkedin.com/in/cheikhouna-mbodji-39517b3b5/" class="team-social-btn" title="LinkedIn" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                            <a href="https://github.com/cheikhounaaaa11-cyber" class="team-social-btn" title="GitHub" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+                            <a href="/cheikhounaembodji.html" class="team-profile-link-btn">Voir le profil →</a>
+                        </div>
+                    </div>
+                    <p class="team-bio">Technicien en électronique de formation, Cheikhouna a appliqué sa rigueur systèmes au prompt engineering d'Alfred — façonnant la personnalité de l'assistant et définissant comment il comprend, raisonne et répond.</p>
+                    <div class="team-tags">
+                        <span class="team-tag">Prompt design</span><span class="team-tag">Gemini</span><span class="team-tag">NLP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thiery Fongang Chendjou -->
+            <div class="team-row team-row-green">
+                <div class="team-photo-wrap team-photo-wrap-green">
+                    <img src="/tfc.png" alt="Thiery Fongang Chendjou" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="team-photo-fallback" style="display:none">TF</div>
+                    <div class="team-photo-glow team-glow-green"></div>
+                </div>
+                <div class="team-row-body">
+                    <div class="team-row-top">
+                        <div>
+                            <div class="team-role-pill pill-green">ML · QA</div>
+                            <h3 class="team-name">Thiery Fongang Chendjou</h3>
+                            <p class="team-subtitle">Pipeline vocal · Whisper · Tests</p>
+                        </div>
+                        <div class="team-row-socials">
+                            <a href="https://github.com/chedjouc" class="team-social-btn" title="GitHub" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+                            <a href="/thieryfongangchendjou.html" class="team-profile-link-btn">Voir le profil →</a>
+                        </div>
+                    </div>
+                    <p class="team-bio">Thiery a intégré le pipeline vocal de bout en bout et conduit le fine-tuning de Whisper sur GPU — puis validé la robustesse du système à travers une batterie de tests.</p>
+                    <div class="team-tags">
+                        <span class="team-tag">Whisper</span><span class="team-tag">PyTorch</span><span class="team-tag">Fine-tuning</span><span class="team-tag">QA</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="equipe-context">Superviseure : Stéphanie Ntumba Kahindo · Programme Intelligence artificielle en informatique · Collège La Cité · Ottawa, Ontario · Hiver 2026</p>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Prêt à essayer Alfred ?</h2>
+        <p>Créez un compte gratuitement et découvrez un assistant qui vous comprend vraiment.</p>
+        <a href="/login.html#register" class="btn-filled btn-lg">Créer un compte</a>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="/alfred-logo.png" alt="Alfred AI">
+                <span>Alfred AI</span>
+            </div>
+
+            <div class="footer-sections">
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <div class="footer-links">
+                        <a href="#about">À propos</a>
+                        <a href="#how">Fonctionnement</a>
+                        
+                        <a href="#equipe">Équipe</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Légal</h4>
+                    <div class="footer-links">
+                        <a href="/privacy.html">Confidentialité</a>
+                        <a href="/terms.html">Conditions</a>
+                        <a href="/legal.html">Mentions légales</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Accès</h4>
+                    <div class="footer-links">
+                        <a href="/login.html">Connexion</a>
+                        <a href="/login.html#register">Inscription</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2026 Alfred AI · Collège La Cité · Projet étudiant</p>
+        </div>
+    </footer>
+
+    <script src="js/landing.js"></script>
+    <script>
+    function switchOS(os, btn) {
+        document.querySelectorAll('.install-panel').forEach(p => p.classList.add('hidden'));
+        document.querySelectorAll('.install-tab').forEach(b => b.classList.remove('active'));
+        document.getElementById('panel-' + os).classList.remove('hidden');
+        btn.classList.add('active');
+    }
+    function copyCode(btn) {
+        const code = btn.nextElementSibling.textContent;
+        navigator.clipboard.writeText(code.trim()).then(() => {
+            btn.textContent = 'Copié !';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = 'Copier'; btn.classList.remove('copied'); }, 2000);
+        });
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+flask
+flask-cors
+google-genai
+openai-whisper
+elevenlabs
+pdfplumber
+pymongo
+python-docx
+python-dotenv
+bcrypt
+scikit-learn
+torch
+transformers

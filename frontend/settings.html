@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfred AI — Paramètres</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo-row">
+            <div class="sidebar-logo-icon" onclick="toggleSidebar()">
+                <img src="/alfred-logo.png" alt="Alfred" />
+            </div>
+            <span class="sidebar-logo-text">Alfred AI</span>
+            <div class="sidebar-toggle-btn" onclick="toggleSidebar()">
+                <svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1.5L3 5.5l4 4"/></svg>
+            </div>
+        </div>
+
+        <a href="/profile.html" class="sidebar-user">
+            <div class="sidebar-user-avatar" id="sidebar-avatar">?</div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-name" id="sidebar-username">Mon compte</div>
+                <div class="sidebar-user-sub">Profil</div>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-label">Principal</div>
+            <a href="/dashboard.html" class="nav-item" title="Tableau de bord">
+                <div class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+                <span class="nav-item-label">Tableau de bord</span>
+            </a>
+            <a href="/chat.html" class="nav-item" title="Chat">
+                <div class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+                <span class="nav-item-label">Chat</span>
+            </a>
+            <a href="/tasks.html" class="nav-item" title="Tâches">
+                <div class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+                <span class="nav-item-label">Tâches</span>
+            </a>
+            <a href="/events.html" class="nav-item" title="Événements">
+                <div class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                <span class="nav-item-label">Événements</span>
+            </a>
+            <a href="/notes.html" class="nav-item" title="Notes">
+                <div class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                <span class="nav-item-label">Notes</span>
+            </a>
+            <a href="/finances.html" class="nav-item" title="Finances">
+                <div class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+                <span class="nav-item-label">Finances</span>
+            </a>
+            <hr class="nav-divider">
+            <div class="sidebar-section-label">Technique</div>
+            <a href="/documents.html" class="nav-item" title="Documents">
+                <div class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>
+                <span class="nav-item-label">Documents</span>
+            </a>
+            <a href="/support.html" class="nav-item" title="Assistance">
+                <div class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M10 9.5a2.5 2.5 0 014.95.83c0 1.5-2.45 2.17-2.45 3.67"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+                <span class="nav-item-label">Assistance</span>
+            </a>
+            <a href="/settings.html" class="nav-item active" title="Paramètres">
+                <div class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"/></svg></div>
+                <span class="nav-item-label">Paramètres</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <hr class="nav-divider">
+            <div class="nav-item logout-btn" title="Déconnexion" onclick="logout()">
+                <div class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+                <span class="nav-item-label">Déconnexion</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-topbar">
+            <div class="page-topbar-left">
+                <p class="header-label">PARAMÈTRES</p>
+                <h1>Compte & Préférences</h1>
+            </div>
+            <button class="btn-action" onclick="saveAll()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Sauvegarder
+            </button>
+        </header>
+
+        <div class="settings-body">
+
+            <!-- ── ROW 1 : Photo + Compte ── -->
+            <div class="settings-row">
+
+                <section class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                        </div>
+                        <div>
+                            <h2 class="section-title">Photo de profil</h2>
+                            <p class="section-sub">Visible dans la sidebar</p>
+                        </div>
+                    </div>
+                    <div class="section-body avatar-body">
+                        <div class="avatar-preview" id="avatar-preview">
+                            <span id="avatar-initials">?</span>
+                            <img id="avatar-img" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+                        </div>
+                        <div class="avatar-actions">
+                            <label class="btn-upload" for="avatar-input">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                Choisir une image
+                            </label>
+                            <input type="file" id="avatar-input" accept="image/*" style="display:none;" onchange="previewAvatar(event)">
+                            <button class="btn-avatar-remove" id="btn-remove-avatar" onclick="removeAvatar()" style="display:none;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                                Supprimer
+                            </button>
+                        </div>
+                        <p class="avatar-hint">JPG, PNG ou WebP · max 2 Mo</p>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <div>
+                            <h2 class="section-title">Compte</h2>
+                            <p class="section-sub">Vos informations de connexion</p>
+                        </div>
+                    </div>
+                    <div class="section-body">
+                        <div class="fields-row fields-row--2">
+                            <div class="field-group">
+                                <label>Nom d'utilisateur</label>
+                                <input type="text" id="username" placeholder="Ex: yacine">
+                            </div>
+                            <div class="field-group">
+                                <label>Email</label>
+                                <input type="email" id="email" placeholder="Ex: yacine@email.com">
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <p class="subsection-title">Changer le mot de passe</p>
+                        <div class="fields-row fields-row--2">
+                            <div class="field-group">
+                                <label>Mot de passe actuel</label>
+                                <input type="password" id="current-password" placeholder="••••••••">
+                            </div>
+                            <div class="field-group">
+                                <label>Nouveau mot de passe</label>
+                                <input type="password" id="new-password" placeholder="Min. 6 caractères">
+                            </div>
+                        </div>
+                        <p class="field-error" id="account-error"></p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- ── CONTEXTE ALFRED ── -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Contexte Alfred</h2>
+                        <p class="section-sub">Plus Alfred te connaît, mieux il t'aide</p>
+                    </div>
+                    <div class="completion-pill">
+                        <div class="completion-bar-bg"><div class="completion-bar-fill" id="completion-bar"></div></div>
+                        <span id="completion-pct">0%</span>
+                    </div>
+                </div>
+                <div class="section-body">
+
+                    <p class="subsection-title">Identité</p>
+                    <div class="fields-row fields-row--4">
+                        <div class="field-group"><label>Prénom</label><input type="text" id="prenom" placeholder="Ex: Marie"></div>
+                        <div class="field-group"><label>Nom</label><input type="text" id="nom" placeholder="Ex: Tremblay"></div>
+                        <div class="field-group"><label>Âge</label><input type="number" id="age" placeholder="Ex: 24" min="14" max="99"></div>
+                        <div class="field-group"><label>Ville</label><input type="text" id="ville" placeholder="Ex: Montréal"></div>
+                    </div>
+
+                    <div class="divider"></div>
+                    <p class="subsection-title">Vie professionnelle</p>
+                    <div class="fields-row fields-row--3">
+                        <div class="field-group">
+                            <label>Situation actuelle</label>
+                            <select id="situation">
+                                <option value="">— Choisir —</option>
+                                <option value="employe">Employé(e)</option>
+                                <option value="travailleur_autonome">Travailleur(se) autonome / Freelance</option>
+                                <option value="entrepreneur">Entrepreneur(e)</option>
+                                <option value="etudiant">Étudiant(e)</option>
+                                <option value="chercheur_emploi">En recherche d'emploi</option>
+                                <option value="retraite">Retraité(e)</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="field-group"><label>Domaine / Secteur</label><input type="text" id="domaine" placeholder="Ex: Tech, Santé..."></div>
+                        <div class="field-group"><label>Poste ou rôle</label><input type="text" id="poste" placeholder="Ex: Développeur..."></div>
+                    </div>
+                    <div class="fields-row fields-row--1">
+                        <div class="field-group"><label>Objectifs professionnels</label><textarea id="objectifs_pro" rows="2" placeholder="Ex: Lancer mon entreprise..."></textarea></div>
+                    </div>
+
+                    <div class="divider"></div>
+                    <p class="subsection-title">Études & Formation</p>
+                    <div class="fields-row fields-row--3">
+                        <div class="field-group"><label>Dernier diplôme</label><input type="text" id="diplome" placeholder="Ex: DEC en informatique"></div>
+                        <div class="field-group">
+                            <label>En cours d'études ?</label>
+                            <select id="en_etudes">
+                                <option value="">— Choisir —</option>
+                                <option value="oui">Oui</option>
+                                <option value="non">Non</option>
+                            </select>
+                        </div>
+                        <div class="field-group"><label>Programme / Cours</label><input type="text" id="programme" placeholder="Ex: Bac en informatique"></div>
+                    </div>
+                    <div class="fields-row fields-row--1">
+                        <div class="field-group"><label>Objectifs académiques</label><textarea id="objectifs_scolaires" rows="2" placeholder="Ex: Terminer mon DEC..."></textarea></div>
+                    </div>
+
+                    <div class="divider"></div>
+                    <p class="subsection-title">Style & Préférences Alfred</p>
+                    <div class="fields-row fields-row--3">
+                        <div class="field-group">
+                            <label>Style de travail</label>
+                            <select id="style_travail">
+                                <option value="">— Choisir —</option>
+                                <option value="matin">Productif le matin</option>
+                                <option value="soir">Productif le soir</option>
+                                <option value="nuit">Travaille mieux la nuit</option>
+                                <option value="par_blocs">Par blocs de concentration</option>
+                                <option value="en_continu">En continu, longues sessions</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label>Ton préféré d'Alfred</label>
+                            <select id="ton_prefere">
+                                <option value="">— Choisir —</option>
+                                <option value="professionnel">Professionnel et formel</option>
+                                <option value="amical">Amical et décontracté</option>
+                                <option value="direct">Direct et concis</option>
+                                <option value="pedagogique">Pédagogique et détaillé</option>
+                                <option value="motivant">Motivant et encourageant</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label>Langue préférée</label>
+                            <select id="langue">
+                                <option value="français">Français</option>
+                                <option value="anglais">Anglais</option>
+                                <option value="arabe">Arabe</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="fields-row fields-row--1">
+                        <div class="field-group"><label>Compétences ou expertises</label><textarea id="competences" rows="2" placeholder="Ex: Gestion de projet, langues parlées..."></textarea></div>
+                    </div>
+
+                    <div class="divider"></div>
+                    <p class="subsection-title">Personnel</p>
+                    <div class="fields-row fields-row--4">
+                        <div class="field-group"><label>Loisirs & passions</label><input type="text" id="loisirs" placeholder="Ex: Lecture, voyage..."></div>
+                        <div class="field-group"><label>Sport pratiqué</label><input type="text" id="sport" placeholder="Ex: Foot, gym..."></div>
+                        <div class="field-group"><label>Musique / artistes</label><input type="text" id="musique" placeholder="Ex: Jazz, Stromae..."></div>
+                        <div class="field-group">
+                            <label>Situation familiale</label>
+                            <select id="famille">
+                                <option value="">— Choisir —</option>
+                                <option value="celibataire">Célibataire</option>
+                                <option value="en_couple">En couple</option>
+                                <option value="marie">Marié(e)</option>
+                                <option value="parent">Parent</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+                    <p class="subsection-title">Notes pour Alfred</p>
+                    <div class="fields-row fields-row--1">
+                        <div class="field-group"><label>Tout ce qu'Alfred devrait savoir sur toi</label><textarea id="notes_perso" rows="4" placeholder="Ex: Je suis dyslexique, j'aime les réponses courtes..."></textarea></div>
+                    </div>
+                    <div class="fields-row fields-row--1">
+                        <div class="field-group"><label>Liens utiles (LinkedIn, portfolio, site...)</label><input type="text" id="liens" placeholder="Ex: linkedin.com/in/yacine, monsite.com..."></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ── ROW 2 : Données ── -->
+            <div class="settings-row settings-row--bottom">
+                <section class="settings-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <div>
+                            <h2 class="section-title">Mes données</h2>
+                            <p class="section-sub">Exportez toutes vos données en JSON</p>
+                        </div>
+                    </div>
+                    <div class="section-body">
+                        <div class="data-export-row">
+                            <p class="data-export-desc">Téléchargez une copie complète de vos données : notes, tâches, événements, finances et documents.</p>
+                            <button class="btn-export" onclick="exportData()" id="export-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Exporter en JSON
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ── Zone de danger ── -->
+            <div class="settings-row settings-row--bottom">
+                <section class="settings-section settings-section--danger">
+                    <div class="section-header">
+                        <div class="section-icon section-icon--danger">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
+                        </div>
+                        <div>
+                            <h2 class="section-title">Zone de danger</h2>
+                            <p class="section-sub">Ces actions sont irréversibles</p>
+                        </div>
+                    </div>
+                    <div class="section-body">
+                        <div class="danger-row">
+                            <div>
+                                <p class="danger-title">Vider les mémoires d'Alfred</p>
+                                <p class="danger-sub">Supprime toutes les mémoires apprises par Alfred sur vous (pas votre compte).</p>
+                            </div>
+                            <button class="btn-warning" onclick="openClearMemoriesModal()">Vider les mémoires</button>
+                        </div>
+                        <hr class="nav-divider" style="margin: 16px 0;">
+                        <div class="danger-row">
+                            <div>
+                                <p class="danger-title">Supprimer mon compte</p>
+                                <p class="danger-sub">Supprime définitivement votre compte et toutes vos données.</p>
+                            </div>
+                            <button class="btn-danger" onclick="openDeleteModal()">Supprimer le compte</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Modal : Vider les mémoires -->
+    <div class="modal-overlay" id="modal-clear-memories" onclick="closeClearMemoriesModal(event)">
+        <div class="modal modal--danger">
+            <div class="modal-header">
+                <h3>Vider les mémoires d'Alfred</h3>
+                <button class="modal-close" onclick="document.getElementById('modal-clear-memories').classList.remove('active')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <p class="modal-warning">Cette action est <strong>irréversible</strong>. Toutes les mémoires apprises par Alfred seront supprimées.</p>
+            <div class="form-group">
+                <label>Confirmez avec votre mot de passe</label>
+                <input type="password" id="clear-memories-password" placeholder="••••••••">
+            </div>
+            <p class="field-error" id="clear-memories-error"></p>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="document.getElementById('modal-clear-memories').classList.remove('active')">Annuler</button>
+                <button class="btn-danger" onclick="clearAllMemories()">Vider définitivement</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal : Supprimer le compte -->
+    <div class="modal-overlay" id="modal-delete" onclick="closeDeleteModal(event)">
+        <div class="modal modal--danger">
+            <div class="modal-header">
+                <h3>Supprimer mon compte</h3>
+                <button class="modal-close" onclick="document.getElementById('modal-delete').classList.remove('active')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <p class="modal-warning">Cette action est <strong>irréversible</strong>. Toutes vos données seront supprimées définitivement.</p>
+            <div class="form-group">
+                <label>Confirmez avec votre mot de passe</label>
+                <input type="password" id="delete-password" placeholder="••••••••">
+            </div>
+            <p class="field-error" id="delete-error"></p>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="document.getElementById('modal-delete').classList.remove('active')">Annuler</button>
+                <button class="btn-danger" onclick="deleteAccount()">Supprimer définitivement</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
